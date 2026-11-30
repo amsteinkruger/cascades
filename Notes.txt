@@ -1,1 +1,35 @@
 Check whether exits cascade across fishery networks after the Exxon Valdez spill. 
+
+Quick results: 
+
+Exposure through within-PWS fisheries:
+
+Call:
+lm(formula = Exit_All ~ Exposure_Neighbor, data = filter(dat_panel, Exposure_Own == 0))
+
+Coefficients:
+                  Estimate Std. Error t value Pr(>|t|)    
+(Intercept)       0.273336   0.004504  60.689  < 2e-16 ***
+Exposure_Neighbor 0.464844   0.092470   5.027 5.04e-07 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.4522 on 16384 degrees of freedom
+Multiple R-squared:  0.00154,	Adjusted R-squared:  0.001479 
+F-statistic: 25.27 on 1 and 16384 DF,  p-value: 5.036e-07
+
+Exposure through overlaps-PWS fisheries:
+
+Call:
+lm(formula = Exit_All ~ Exposure_Neighbor, data = filter(dat_panel, Exposure_Own == 0))
+
+Coefficients:
+                  Estimate Std. Error t value Pr(>|t|)    
+(Intercept)       0.268862   0.006319  42.551  < 2e-16 ***
+Exposure_Neighbor 0.126285   0.026720   4.726 2.32e-06 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.4523 on 8729 degrees of freedom
+Multiple R-squared:  0.002552,	Adjusted R-squared:  0.002438 
+F-statistic: 22.34 on 1 and 8729 DF,  p-value: 2.323e-06
