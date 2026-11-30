@@ -144,7 +144,7 @@ dat_nodes =
   dat_permits %>%
   filter(Year == 1988) %>% 
   group_by(Participant_Number) %>%
-  summarise(Flag = max(Fishery_PWS)) %>% 
+  summarise(Flag = max(Fishery_Statewide)) %>% 
   ungroup
 
 #  Graph
@@ -188,7 +188,7 @@ dat_exposure_own =
   distinct %>% 
   group_by(Participant_Number) %>% 
   summarize(
-    Exposure_Own = mean(Fishery_PWS) # ,
+    Exposure_Own = mean(Fishery_Statewide) # ,
     # Exposure_Statewide = mean(Fishery_Statewide)
   ) %>% 
   ungroup
@@ -197,13 +197,15 @@ dat_exposure_own =
 
 dat_panel = 
   dat_permits %>% 
-  # i, t
-  select(Participant_Name, Participant_Number, Year) %>% 
-  distinct %>% 
   filter(Year %in% 1989:1994) %>% 
+  group_by(Participant_Name, Participant_Number) %>% 
+  mutate(Permits = n_distinct(Fishery_Code)) %>% 
+  ungroup %>% 
+  # i, t
+  distinct(Participant_Name, Participant_Number, Year, Permits) %>% 
   # Y
   left_join(dat_exit_all) %>% 
-  group_by(Participant_Name, Participant_Number) %>% 
+  group_by(Participant_Name, Participant_Number, Permits) %>% 
   summarize(Exit_All = max(Exit_All, na.rm = TRUE)) %>% 
   ungroup %>% 
   # X
@@ -213,10 +215,10 @@ dat_panel =
   
 # This is where the cluster-exit handling would come in. 
 
-# Analysis
+# Results?
 
-cor(dat_panel_i$Exposure_Own, dat_panel$Exit_All)
-cor(dat_panel_i$Exposure_Neighbor, dat_panel$Exit_All)
+cor(dat_panel$Exposure_Own, dat_panel$Exit_All)
+cor(dat_panel$Exposure_Neighbor, dat_panel$Exit_All)
 
-lm(Exit_All ~ Exposure_Own, data = dat_panel) %>% summary
-lm(Exit_All ~ Exposure_Neighbor, data = filter(dat_panel, Exposure_Own == 0)) %>% summary
+lm(Exit_All ~ Exposure_Own + Permits, data = dat_panel) %>% summary
+lm(Exit_All ~ Exposure_Neighbor + Permits, data = filter(dat_panel, Exposure_Own == 0)) %>% summary
